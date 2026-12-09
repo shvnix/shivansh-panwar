@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   creator: "Shivansh Panwar",
   publisher: siteConfig.name,
   category: "technology",
+  icons: { icon: "/favicon.ico", apple: "/apple-icon.png" },
   keywords: [
     "custom software development",
     "mobile app development",
