@@ -1,0 +1,3 @@
+"use client";
+import { AnimatePresence, motion } from "framer-motion";
+export function LoadingScreen({ visible }: { visible: boolean }) { return <AnimatePresence>{visible && <motion.div className="loader" initial={{ opacity: 1 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .55, ease: [0.76, 0, 0.24, 1] }} aria-hidden="true"><div className="loader-brand">SHVNIX<span>®</span></div><div className="loader-line"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: .38, ease: "easeOut" }} /></div><div className="loader-meta"><span>INITIALIZING</span><span>00—100</span></div></motion.div>}</AnimatePresence>; }

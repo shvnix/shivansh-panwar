@@ -1,0 +1,7 @@
+"use client";
+import dynamic from "next/dynamic";
+import { Suspense } from "react";
+import { ArrowDownRight } from "lucide-react";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false, loading: () => <div className="scene-fallback" /> });
+export function Hero() { return <section className="hero" id="home"><div className="hero-grid"/><div className="hero-glow"/><div className="hero-copy"><p className="eyebrow"><i/> CUSTOM SOFTWARE DEVELOPMENT FOR AMBITIOUS BUSINESSES</p><h1><span>ENGINEERING</span><span className="hero-middle">DIGITAL <em>✳</em></span><span>EXPERIENCES<span className="period">.</span></span></h1><p className="hero-description">We turn ambitious ideas into<br/> exceptional digital products.</p><div className="hero-actions"><MagneticButton href="#contact">LET’S BUILD SOMETHING</MagneticButton><MagneticButton href="#work" secondary>EXPLORE OUR WORK</MagneticButton></div></div><div className="hero-object"><Suspense fallback={null}><HeroScene/></Suspense></div><div className="hero-side-note">DESIGN <b>+</b> ENGINEERING <b>+</b> INTENTION</div><div className="hero-bottom"><div className="availability"><span className="availability-dot"/> AVAILABLE FOR SELECT PROJECTS</div><a className="scroll-cue" href="#work"><span>SCROLL TO EXPLORE</span><ArrowDownRight size={15}/></a><div className="hero-index">01 <span>/</span> 07</div></div></section>; }
