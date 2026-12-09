@@ -79,3 +79,7 @@
 
 
 @media(min-width:951px){.contact-orb>span{transform:translateY(20px)}}
+
+/* Keep the hero edge aligned with the visible device viewport. */
+.hero{height:100vh;height:100svh;min-height:0;max-height:none}
+@media(max-width:680px){.hero{height:100vh;height:100svh;min-height:0;max-height:none}}

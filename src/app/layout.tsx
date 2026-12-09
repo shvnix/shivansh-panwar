@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site-config";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "SHVNIX | Custom Software for Ambitious Businesses",
+    default: "Shivansh Panwar",
     template: "%s | SHVNIX",
   },
   description: "SHVNIX builds custom mobile apps, websites, desktop software and APIs for ambitious businesses. Explore our work and get in touch with the team.",
