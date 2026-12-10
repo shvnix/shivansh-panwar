@@ -7,7 +7,7 @@ import { Process } from "@/components/sections/Process";
 import { Contact } from "@/components/sections/Contact";
 import { siteConfig } from "@/data/site-config";
 
-const siteDescription = "SHVNIX builds custom mobile apps, websites, desktop software and APIs for ambitious businesses.";
+const siteDescription = siteConfig.organizationDescription;
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -15,19 +15,21 @@ const structuredData = {
       "@type": "Organization",
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
-      alternateName: "SHVNIX®",
+      alternateName: "SHVNIX",
       url: siteConfig.url,
-      logo: { "@type": "ImageObject", url: `${siteConfig.url}/icon.png` },
+      logo: { "@type": "ImageObject", url: `${siteConfig.url}/app-icon.webp` },
       email: siteConfig.email,
       sameAs: [siteConfig.github, siteConfig.linkedin],
       description: siteDescription,
       knowsAbout: ["Custom software development", "Mobile app development", "Web development", "Desktop software", "API development"],
+      founder: { "@id": `${siteConfig.url}/#person` },
     },
     {
       "@type": "Person",
-      "@id": `${siteConfig.url}/#shivansh-panwar`,
-      name: "Shivansh Panwar",
-      jobTitle: "Software Developer and Founder",
+      "@id": `${siteConfig.url}/#person`,
+      name: siteConfig.personName,
+      jobTitle: "Software Developer & Freelancer",
+      description: siteConfig.personDescription,
       url: `${siteConfig.url}/#about`,
       sameAs: [siteConfig.github, siteConfig.linkedin],
       worksFor: { "@id": `${siteConfig.url}/#organization` },
@@ -36,7 +38,7 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
       name: siteConfig.name,
-      alternateName: "SHVNIX®",
+      alternateName: "SHVNIX",
       url: siteConfig.url,
       inLanguage: "en",
       publisher: { "@id": `${siteConfig.url}/#organization` },
@@ -45,11 +47,11 @@ const structuredData = {
       "@type": "WebPage",
       "@id": `${siteConfig.url}/#webpage`,
       url: siteConfig.url,
-      name: "SHVNIX | Custom Software for Ambitious Businesses",
+      name: "Shivansh Panwar | Software Developer & Freelancer",
       description: siteDescription,
       isPartOf: { "@id": `${siteConfig.url}/#website` },
-      about: { "@id": `${siteConfig.url}/#organization` },
-      mainEntity: { "@id": `${siteConfig.url}/#organization` },
+      about: [{ "@id": `${siteConfig.url}/#person` }, { "@id": `${siteConfig.url}/#organization` }],
+      mainEntity: { "@id": `${siteConfig.url}/#person` },
       inLanguage: "en",
     },
   ],
